@@ -1,2 +1,3 @@
-# NaruiMacro
-なるいマクロ (Android)
+# SuperHyperUltraUltimateParfectMacro
+
+Android automation macro app.
