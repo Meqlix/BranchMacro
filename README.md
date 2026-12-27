@@ -7,7 +7,7 @@
 | 配布ファイル | 利用方法 |
 | --- | --- |
 | Android（APK） | Android端末に直接インストールして使用。PC不要。 |
-| Windows（EXE） | iPhoneMirrorで接続したiPhone、またはADBで接続したAndroid端末をPCから操作。 |
+| Windows（EXE） | [iPhoneMirror](https://github.com/RayrenSX/iPhoneMirror)で接続したiPhone、またはADBで接続したAndroid端末をPCから操作。 |
 
 Windows版はiPhoneにインストールするアプリではありません。PC側で動作し、接続された端末の画面・入力を扱います。
 
@@ -38,9 +38,9 @@ Windows版はiPhoneにインストールするアプリではありません。P
 
 ### PCからiPhoneを操作
 
-1. WindowsでiPhoneMirrorを起動し、iPhoneを接続します。
-2. iPhoneMirrorでミラーリングと逆制御を開始します。
-3. 本アプリの「APIキー」からiPhoneMirrorの開発者ツールで取得したキーを設定します（保存済みキーを使用することもできます）。
+1. Windowsで[iPhoneMirror](https://github.com/RayrenSX/iPhoneMirror)を起動し、iPhoneを接続します。
+2. [iPhoneMirror](https://github.com/RayrenSX/iPhoneMirror)でミラーリングと逆制御を開始します。
+3. 本アプリの「APIキー」から[iPhoneMirror](https://github.com/RayrenSX/iPhoneMirror)の開発者ツールで取得したキーを設定します（保存済みキーを使用することもできます）。
 4. 端末を更新してiPhoneを選択し、画面プレビューから座標・画像を指定してマクロを作成します。
 
 ### PCからAndroidを操作
