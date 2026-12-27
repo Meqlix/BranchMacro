@@ -1,4 +1,4 @@
-# SuperHyperUltraUltimateParfectMacro
+# BranchMacro
 
 スマートフォンの画面操作を手順として登録し、まとめて再生するマクロツールです。タップやスワイプに加えて、画面上の画像が一致するかどうかに応じて実行する操作を切り替えられます。
 
@@ -7,7 +7,7 @@
 | 配布ファイル | 利用方法 |
 | --- | --- |
 | Android（APK） | Android端末に直接インストールして使用。PC不要。 |
-| Windows（EXE） | [iPhoneMirror](https://github.com/RayrenSX/iPhoneMirror)で接続したiPhone、またはADBで接続したAndroid端末をPCから操作。 |
+| Windows（インストーラ） | [iPhoneMirror](https://github.com/RayrenSX/iPhoneMirror)で接続したiPhone、またはADBで接続したAndroid端末をPCから操作。 |
 
 Windows版はiPhoneにインストールするアプリではありません。PC側で動作し、接続された端末の画面・入力を扱います。
 
@@ -22,10 +22,10 @@ Windows版はiPhoneにインストールするアプリではありません。P
 
 ## ダウンロード
 
-[Releases](https://github.com/Meqlix/SuperHyperUltraUltimateParfectMacro/releases) から利用環境に合ったファイルを選択してください。
+[Releases](https://github.com/Meqlix/BranchMacro/releases) から利用環境に合ったファイルを選択してください。
 
-- Android単体：`SuperHyperUltraUltimateParfectMacro.apk`
-- PCから接続端末を操作：`SuperHyperUltraUltimateParfectMacro.exe`（Windows x64）
+- Android単体：`BranchMacro.apk`
+- PCから接続端末を操作：`BranchMacro-Setup.exe`（Windows x64）
 
 ## 基本の使い方
 
