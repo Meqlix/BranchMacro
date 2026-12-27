@@ -54,9 +54,10 @@ sealed partial class Studio : Form
         var layout = Stack(61, 46, -1, 45);
         layout.Padding = new(20, 6, 20, 4);
         Controls.Add(layout);
+        var brand = new PictureBox { Size = new(28, 28), SizeMode = PictureBoxSizeMode.Zoom, Margin = new(0, 11, 8, 0), Tag = "brand" };
         var title = new Label { Text = Text, Font = new("Segoe UI Semibold", 15), AutoSize = true, Margin = new(0, 12, 20, 0) };
         connection.Margin = new(12, 14, 0, 0);
-        layout.Controls.Add(Bar(title, Heading("iPhone / Android 入力マクロ"), connection), 0, 0);
+        layout.Controls.Add(Bar(brand, title, Heading("iPhone / Android 入力マクロ"), connection), 0, 0);
         idleOnly.Add(devices);
         layout.Controls.Add(Bar(Caption("127.0.0.1:17890"), Idle("APIキー", ConfigureKey),
             Idle("端末を更新", async () => await RefreshDevices()), devices, Caption("画面更新 / 秒"), fps), 0, 1);

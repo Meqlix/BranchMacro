@@ -99,6 +99,30 @@ public final class MainActivity extends Activity implements MacroStore.Listener 
         applyPalette(dark);
         setTheme(dark ? android.R.style.Theme_DeviceDefault_NoActionBar : android.R.style.Theme_DeviceDefault_Light_NoActionBar);
         super.onCreate(savedInstanceState);
+        android.view.Window win = getWindow();
+        if (win != null) {
+            win.setStatusBarColor(COL_BG);
+            win.setNavigationBarColor(COL_BG);
+            View decor = win.getDecorView();
+            if (Build.VERSION.SDK_INT >= 30) {
+                android.view.WindowInsetsController ctrl = win.getInsetsController();
+                if (ctrl != null) {
+                    int mask = android.view.WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS
+                            | android.view.WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS;
+                    ctrl.setSystemBarsAppearance(dark ? 0 : mask, mask);
+                }
+            } else if (decor != null) {
+                int flags = decor.getSystemUiVisibility();
+                if (!dark) {
+                    flags |= View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR;
+                    if (Build.VERSION.SDK_INT >= 26) flags |= View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
+                } else {
+                    flags &= ~View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR;
+                    if (Build.VERSION.SDK_INT >= 26) flags &= ~View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
+                }
+                decor.setSystemUiVisibility(flags);
+            }
+        }
         MacroStore.installCrashHandler(this);
         MacroStore.loadLocal(this);
         ensureScreenDimensions();
@@ -137,6 +161,14 @@ public final class MainActivity extends Activity implements MacroStore.Listener 
                 LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
         headerLp.setMargins(0, 0, 0, dp(10));
         header.setLayoutParams(headerLp);
+
+        android.widget.ImageView brandIcon = new android.widget.ImageView(this);
+        brandIcon.setImageResource(R.drawable.ic_brand_mark);
+        brandIcon.setScaleType(android.widget.ImageView.ScaleType.FIT_CENTER);
+        brandIcon.setColorFilter(COL_INK, android.graphics.PorterDuff.Mode.SRC_IN);
+        LinearLayout.LayoutParams iconLp = new LinearLayout.LayoutParams(dp(28), dp(28));
+        iconLp.setMargins(0, 0, dp(8), 0);
+        header.addView(brandIcon, iconLp);
 
         LinearLayout titleCol = new LinearLayout(this);
         titleCol.setOrientation(LinearLayout.VERTICAL);

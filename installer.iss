@@ -1,5 +1,5 @@
 #ifndef MyAppVersion
-  #define MyAppVersion "2.0.0"
+  #define MyAppVersion "2.1.0"
 #endif
 
 [Setup]
@@ -16,6 +16,7 @@ PrivilegesRequired=lowest
 PrivilegesRequiredOverridesAllowed=dialog
 OutputDir=publish
 OutputBaseFilename=BranchMacro-Setup
+SetupIconFile=app.ico
 Compression=lzma2
 SolidCompression=yes
 WizardStyle=modern

@@ -111,12 +111,51 @@ static class Log
     }
 }
 
+static class AppIcon
+{
+    static readonly Lazy<Icon?> CachedWindowIcon = new(() =>
+    {
+        try
+        {
+            var path = Environment.ProcessPath;
+            return path != null && File.Exists(path) ? Icon.ExtractAssociatedIcon(path) : null;
+        }
+        catch { return null; }
+    });
+
+    public static Icon? Window => CachedWindowIcon.Value;
+
+    public static Bitmap? RenderBrandMark(Color color, int size)
+    {
+        try
+        {
+            var asm = typeof(AppIcon).Assembly;
+            var resName = asm.GetManifestResourceNames().FirstOrDefault(n => n.EndsWith("brand_mark.png", StringComparison.OrdinalIgnoreCase));
+            if (resName == null) return null;
+            using var stream = asm.GetManifestResourceStream(resName);
+            if (stream == null) return null;
+            using var raw = new Bitmap(stream);
+            var tinted = new Bitmap(Math.Max(1, size), Math.Max(1, size), System.Drawing.Imaging.PixelFormat.Format32bppArgb);
+            using var scaled = new Bitmap(raw, tinted.Size);
+            for (int y = 0; y < scaled.Height; y++)
+                for (int x = 0; x < scaled.Width; x++)
+                {
+                    var px = scaled.GetPixel(x, y);
+                    if (px.A > 0) tinted.SetPixel(x, y, Color.FromArgb(px.A, color.R, color.G, color.B));
+                }
+            return tinted;
+        }
+        catch { return null; }
+    }
+}
+
 static class Theme
 {
     public static bool Dark => Settings.Current.Dark;
     public static Color Ink => Dark ? Color.FromArgb(230, 237, 245) : Color.FromArgb(23, 37, 54);
     public static Color Muted => Dark ? Color.FromArgb(148, 163, 184) : Color.FromArgb(75, 94, 113);
     public static Color Accent => Dark ? Color.FromArgb(0, 128, 118) : Color.FromArgb(0, 100, 101);
+    public static Color Danger => Dark ? Color.FromArgb(248, 113, 113) : Color.FromArgb(185, 28, 28);
     public static Color Paper => Dark ? Color.FromArgb(15, 20, 28) : Color.FromArgb(242, 247, 249);
     public static Color Card => Dark ? Color.FromArgb(28, 36, 48) : Color.White;
     public static Color Border => Dark ? Color.FromArgb(51, 65, 85) : Color.FromArgb(215, 226, 231);
@@ -132,8 +171,19 @@ static class Theme
         {
             case Form form:
                 form.BackColor = Paper; form.ForeColor = Ink;
+                if (AppIcon.Window != null) form.Icon = AppIcon.Window;
                 void Title() { int on = Dark ? 1 : 0; DwmSetWindowAttribute(form.Handle, 20, ref on, 4); }
                 if (form.IsHandleCreated) Title(); else form.HandleCreated += (_, _) => Title();
+                break;
+            case Preview p:
+                p.BackColor = Color.FromArgb(19, 33, 47);
+                p.ForeColor = Color.FromArgb(185, 203, 215);
+                break;
+            case PictureBox pb when pb.Tag as string == "brand":
+                pb.BackColor = Paper;
+                var prev = pb.Image;
+                pb.Image = AppIcon.RenderBrandMark(Ink, Math.Max(16, pb.Width));
+                prev?.Dispose();
                 break;
             case Button b:
                 bool primary = b.Tag as string == "primary";
@@ -142,7 +192,8 @@ static class Theme
                 b.FlatAppearance.BorderColor = primary ? Accent : Border;
                 break;
             case Label l:
-                if (l.Tag as string != "keep") l.ForeColor = l.Tag as string == "muted" ? Muted : Ink;
+                if (l.Tag as string == "danger") l.ForeColor = Danger;
+                else if (l.Tag as string != "keep") l.ForeColor = l.Tag as string == "muted" ? Muted : Ink;
                 break;
             case DataGridView g:
                 g.BackgroundColor = Card; g.GridColor = Border;

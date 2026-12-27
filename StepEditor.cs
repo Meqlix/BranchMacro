@@ -158,7 +158,7 @@ sealed class StepEditor : Form
         kinds.SelectedIndexChanged += (_, _) => SetVisibleRows();
         tapMatched.CheckedChanged += (_, _) => SetVisibleRows();
         SetVisibleRows();
-        alert.Tag = "keep";
+        alert.Tag = "danger";
         Theme.Apply(this);
     }
 

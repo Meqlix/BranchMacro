@@ -29,7 +29,7 @@ public final class CaptureForegroundService extends Service {
         Notification n = nb
                 .setContentTitle("BranchMacro")
                 .setContentText("画面キャプチャ待機中")
-                .setSmallIcon(android.R.drawable.ic_menu_camera)
+                .setSmallIcon(R.drawable.ic_brand_mark)
                 .build();
         if (Build.VERSION.SDK_INT >= 29) {
             startForeground(NOTIF_ID, n, ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PROJECTION);
