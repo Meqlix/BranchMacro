@@ -1,3 +1,3 @@
-# SuperHyperUltraUltimateParfectMacro
+# Android Macro
 
-Android automation macro app.
+An Android application currently in development.
