@@ -1,3 +1,5 @@
-# Android Macro
+# Macro
 
-An Android application currently in development.
+An application for Android and Windows.
+
+Currently in development.
