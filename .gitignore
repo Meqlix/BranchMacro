@@ -1,0 +1,11 @@
+bin/
+obj/
+publish/
+BranchMacroAndroid/build/
+Macro-Setup/
+Macro-Source/
+*.apk
+*.exe
+*.idsig
+*.pdb
+*.keystore

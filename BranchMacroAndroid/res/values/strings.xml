@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="service_description">画面上のタップ・スワイプ・画像条件判定を自動実行します。</string>
+</resources>
